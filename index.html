@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 3D Animated Background Container -->
+    <div id="particles-js" class="particles-bg"></div>
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <!-- Navigation / Header -->
+    <header class="glass-header">
+        <div class="logo">🎉 BD <span>Surprise</span></div>
+        <div class="controls">
+            <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+            <button id="music-toggle" class="icon-btn"><i class="fas fa-music"></i></button>
+            <button id="share-toggle" class="icon-btn"><i class="fas fa-share-nodes"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section center-flex">
+            <div class="hero-content glass-panel" data-tilt>
+                <h1 class="glowing-headline">
+                    Happy Birthday <br>
+                    <span class="highlight-name">[Friend Name]</span> 🎉
+                </h1>
+                <p class="sub-text">Today is all about celebrating the amazing person you are.</p>
+                <p class="emotional-sub">May your day be as beautiful as your heart.</p>
+                
+                <button class="primary-btn pulse-glow" id="start-btn">
+                    <span>Start the Surprise</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Polaroid Photo Wall -->
+        <section id="polaroid-wall" class="polaroid-section center-flex">
+            <h2 class="section-title">Our Beautiful Memories 📸</h2>
+            <p class="section-subtitle">Drag them around!</p>
+            <div class="gallery-container" id="gallery-container">
+                <!-- Javascript will inject polaroids here -->
+            </div>
+        </section>
+
+        <!-- 3. Virtual Cake Cutting -->
+        <section id="cake-section" class="cake-section center-flex">
+            <div class="glass-panel text-center">
+                <h2 class="section-title">Make a Wish! 🎂</h2>
+                <div class="cake-container" id="cake-container">
+                    <div class="cake-3d" id="the-cake">
+                        <div class="candle">
+                            <div class="flame" id="flame"></div>
+                        </div>
+                        <div class="cake-body"></div>
+                    </div>
+                </div>
+                <button class="primary-btn pulse-glow" id="cut-cake-btn" style="margin-top: 2rem;">
+                    <span>Cut the Cake</span>
+                    <i class="fas fa-utensils"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Secret Letter -->
+        <section id="secret-letter" class="letter-section center-flex">
+            <h2 class="section-title">A Message for You 💌</h2>
+            <div class="envelope-container" id="envelope-btn">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="body"></div>
+                    <div class="paper">
+                        <span class="pulse-glow heartbeat p-text">Tap to Open</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Games Section -->
+        <section id="games-section" class="games-section center-flex">
+            <h2 class="section-title">Party Games! 🎮</h2>
+            
+            <div class="games-layout">
+                <!-- Balloon Pop Game -->
+                <div class="game-card glass-panel text-center">
+                    <h3>Pop the Balloons 🎈</h3>
+                    <p class="score-text">Score: <span id="pop-score">0</span></p>
+                    <div id="balloon-container" class="game-area"></div>
+                    <button class="primary-btn mt-2" id="start-balloon-btn">Start Popping</button>
+                </div>
+
+                <!-- Memory Match Game -->
+                <div class="game-card glass-panel text-center">
+                    <h3>Memory Match 🧩</h3>
+                    <p class="score-text">Matches: <span id="match-score">0</span>/6</p>
+                    <div id="memory-board" class="memory-board"></div>
+                    <button class="primary-btn mt-2" id="start-memory-btn">Start Game</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Story Timeline -->
+        <section id="timeline-section" class="timeline-section">
+            <h2 class="section-title">Our Journey ✨</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">🤝</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>The Day We Met</h3>
+                        <p>Who knew that random hello would become this beautiful bond.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">😂</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>Our Funniest Moments</h3>
+                        <p>Laughing until our stomachs hurt over absolutely nothing.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">🌍</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>Crazy Adventures</h3>
+                        <p>Making memories around town and taking horrible pictures.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">❤️</div>
+                    <div class="timeline-content glass-panel">
+                        <h3>Best Times Together</h3>
+                        <p>To many more years of being completely iconic together!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Countdown Timer -->
+        <section id="countdown-section" class="countdown-section center-flex">
+            <div class="glass-panel text-center pulse-bg">
+                <h2 class="section-title">Next Birthday In: ⏳</h2>
+                <div class="countdown" id="countdown">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <div class="label">Days</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <div class="label">Hours</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="mins">00</span>
+                        <div class="label">Mins</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="secs">00</span>
+                        <div class="label">Secs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Wishes Wall -->
+        <section id="wishes-section" class="wishes-section center-flex">
+            <h2 class="section-title">Leave a Wish 💬</h2>
+            <p class="section-subtitle">Drop a sweet message on the wall</p>
+            
+            <form id="wish-form" class="wish-form glass-panel">
+                <input type="text" id="wish-name" placeholder="Your Name" required>
+                <textarea id="wish-text" placeholder="Your amazing birthday wish..." rows="3" required></textarea>
+                <button type="submit" class="primary-btn">Post Wish 💌</button>
+            </form>
+
+            <div id="wishes-wall" class="wishes-wall">
+                <!-- Initial dummy wishes -->
+                <div class="wish-bubble glass-panel">
+                    <strong>John</strong>
+                    <p>Have an incredible year ahead! Keep shining. 🎉</p>
+                </div>
+                <div class="wish-bubble glass-panel">
+                    <strong>Sarah</strong>
+                    <p>Happy Birthday! Sending lots of love and good vibes! 💖</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Final Surprise -->
+        <section id="final-surprise" class="surprise-section center-flex">
+            <button class="mega-btn pulse-glow" id="mega-surprise-btn">
+                CLICK FOR THE FINAL SURPRISE 🎇
+            </button>
+            
+            <div id="final-message" class="final-message glass-panel" style="display: none;">
+                <h2 class="glowing-headline">Happy Birthday Once Again! 🎉</h2>
+                <p class="emotional-message">
+                    May your life be full of happiness, success, and unforgettable memories.<br>
+                    Keep being your amazing self.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="letter-modal">
+        <div class="modal-content glass-panel text-center">
+            <button class="close-btn" id="close-letter">&times;</button>
+            <h3 class="modal-title">My Dearest Friend 💖</h3>
+            <p class="emotional-message">
+                Some friends become family. You are one of them.<br><br>
+                Thank you for always being there, through the highs and the lows. You bring so much joy to everyone around you.<br><br>
+                Wishing you the most amazing birthday ever!
+            </p>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <!-- Using a placeholder royalty free happy string. In real scenario, user provides the link -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_29fb6de7f3.mp3?filename=happy-birthday-music-box-123478.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-preset-confetti@2.12.0/tsparticles.preset.confetti.bundle.min.js"></script>
+    <!-- Vanilla Tilt for 3D hover effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
